@@ -172,7 +172,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           href="/admin/reports"
           aria-label="Open analytics reports"
           title="Analytics reports"
-          className="fixed bottom-5 left-5 z-50 flex size-12 items-center justify-center rounded-full bg-primary text-white shadow-lg transition-colors hover:bg-primary-dark"
+          className="fixed right-5 bottom-5 z-50 flex size-12 items-center justify-center rounded-full bg-primary text-white shadow-lg transition-colors hover:bg-primary-dark"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 3v18h18" />
