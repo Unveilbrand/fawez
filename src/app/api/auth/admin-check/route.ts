@@ -17,5 +17,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  return NextResponse.json({ isAdmin: Boolean(data), role: data?.role ?? null });
+  return NextResponse.json({
+    isAdmin: Boolean(data),
+    role: data?.role ?? null,
+    isDev: Boolean(process.env.DEV_EMAIL) && email.toLowerCase() === process.env.DEV_EMAIL!.toLowerCase(),
+  });
 }

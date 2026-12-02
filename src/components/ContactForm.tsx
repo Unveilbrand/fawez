@@ -158,7 +158,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={sending}
-        className="mt-6 w-full rounded-full bg-primary py-4 text-sm font-bold text-white transition-colors hover:bg-primary-dark disabled:opacity-60"
+        className="mt-6 w-full rounded-[5px] bg-primary py-4 text-sm font-bold text-white transition-colors hover:bg-primary-dark disabled:opacity-60"
       >
         {sending ? "Sending..." : "Send message"}
       </button>

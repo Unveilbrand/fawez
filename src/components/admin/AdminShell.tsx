@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getSupabaseBrowser } from "@/lib/supabase/client";
 
-type AdminUser = { email: string; role: string };
+type AdminUser = { email: string; role: string; isDev: boolean };
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -30,12 +30,12 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: session.user.email }),
       });
-      const { isAdmin, role } = await res.json();
+      const { isAdmin, role, isDev } = await res.json();
       if (!isAdmin) {
         router.replace("/");
         return;
       }
-      setUser({ email: session.user.email, role: role ?? "admin" });
+      setUser({ email: session.user.email, role: role ?? "admin", isDev: Boolean(isDev) });
       setChecking(false);
     })();
   }, [router]);
@@ -166,6 +166,20 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
         <div className="flex-1 p-4 sm:p-8">{children}</div>
       </div>
+
+      {user.isDev && (
+        <Link
+          href="/admin/reports"
+          aria-label="Open analytics reports"
+          title="Analytics reports"
+          className="fixed bottom-5 left-5 z-50 flex size-12 items-center justify-center rounded-full bg-primary text-white shadow-lg transition-colors hover:bg-primary-dark"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 3v18h18" />
+            <path d="M7 15l4-4 3 3 5-6" />
+          </svg>
+        </Link>
+      )}
     </main>
   );
 }
